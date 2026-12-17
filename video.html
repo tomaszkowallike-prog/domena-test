@@ -400,7 +400,6 @@ var _gaq = _gaq || [];
   <video id="vt-video" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="video/hero-poster.jpg">
     <source src="video/hero-video.mp4" type="video/mp4">
   </video>
-  <img class="vt-static" src="video/video-main.png" alt="">
   <button id="vt-play" type="button">▶ Odtwórz animację</button>
   <div class="container">
     <div class="vt-row">
@@ -444,16 +443,14 @@ var _gaq = _gaq || [];
   </div>
 </section>
 
-<div class="vt-flag"><span><b>WERSJA TESTOWA</b> · nagłówek z animacją</span><button id="vt-toggle" type="button">Pokaż obecną wersję</button></div>
 <script>
 (function(){
-  var hero=document.getElementById('vt-hero'), v=document.getElementById('vt-video'), pb=document.getElementById('vt-play'), tg=document.getElementById('vt-toggle');
+  var hero=document.getElementById('vt-hero'), v=document.getElementById('vt-video'), pb=document.getElementById('vt-play');
   v.muted=true; v.defaultMuted=true;
   function tryPlay(){ var p=v.play(); if(p&&p.then){p.then(function(){pb.style.display='none'})['catch'](function(){pb.style.display='block'})} }
   v.addEventListener('canplay',tryPlay,{once:true}); tryPlay();
   setTimeout(function(){ if(v.paused && !hero.classList.contains('show-static')) pb.style.display='block' },2000);
   pb.onclick=tryPlay;
-  tg.onclick=function(){ var s=hero.classList.toggle('show-static'); tg.textContent=s?'Pokaż wersję z animacją':'Pokaż obecną wersję'; if(s){v.pause();pb.style.display='none'} else tryPlay(); };
 })();
 </script>
 </main>
